@@ -1,0 +1,704 @@
+:root{
+    --violet-doux: #6c63ff;
+    --violet-foncé: #534EDD;
+    --orange-vif: #ffa726;
+    --gris-très-foncé: #333;
+    --gris-très-claire: #f8f8f8;
+    --gris-foncé: #666;
+    --gris-claire: #eee;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--gris-très-claire);
+    background-size: cover;
+    font-family: roboto;
+}
+
+header{
+    background-color: #ffffff;
+    box-shadow: 2px  6px 10px rgba(0, 0, 0, 0.7);
+    position: sticky;
+    top:0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 20px; 
+    padding: 1rem 1rem;
+}
+
+header div a{
+    text-decoration: none;
+    font-weight: bold;   
+    list-style: none;
+    margin-top: -10px;
+    padding-right: 30px;
+}
+
+header a.logo{
+    color: var(--violet-doux);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 2.8rem;
+    margin-left: -390px;
+}
+ul li{
+    list-style: none;
+}
+
+ul{
+    display: flex;
+}
+
+ul li a{
+    text-decoration: none;
+    color: black;
+    font-size: 1.1rem;
+    font-weight: 600;
+    list-style: none;
+    margin: 10px;
+    position: relative;
+    padding: 10px 0;
+}
+
+ul li a:hover{
+    color: var(--violet-doux);
+}
+
+ul li a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 5px;
+    background-color: var(--violet-doux);
+    transition: width 0.3s ease;
+    border-radius: 5px;
+    
+}
+
+ul li a:hover::after{
+    width: 100%;    
+}
+
+a.Active{
+    color: var(--violet-doux);
+    text-decoration: none;
+    position: relative;
+}
+a.Active::after{
+    width: 100%;
+}
+.hero{
+    display: flex;
+    line-height: 0.5;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+    margin: 10rem 2rem;
+}
+
+.logo img{
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--violet-doux);
+}
+.revue{
+    text-align: center;
+    margin: 1.2rem;
+    color: #7c7a7a;
+}
+.hero h2{
+    color: var(--gris-foncé);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    text-align: center;
+}
+
+.hero h1{
+    color: var(--violet-doux);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+
+.hero p{
+    color: var(--gris-foncé);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    margin-left: 40px;
+}
+
+#projets{
+    cursor: pointer;
+    padding: 15px 25px;
+    background-color: var(--violet-doux);
+    border-radius: 30px;
+    border: 0px ;
+    margin-left: 10%;
+    transition: 0.3s ease;
+}
+#projets a {
+    width: 300px;
+    font-family: roboto;
+    font-weight: 600;
+    font-size: medium;
+    text-decoration: none;
+    color: white;
+}
+.proujets:hover{
+    background-color: var(--violet-foncé);
+}
+
+.a_propos{
+    width: 800px;
+    font-family: roboto;
+    text-align: center;
+    justify-self: center;
+    margin-top: 10px;
+}
+
+section h2{
+    color: var(--violet-doux);
+    font-weight: 700;
+    font-size: 2.8rem;
+    text-align: center;
+}
+section h2::after{
+    content: "";
+    width: 100px;
+    height: 3px;
+    background-color: var(--violet-doux);
+    display: block;
+    margin: 1.4rem auto;
+    border-radius: 5px;
+}
+
+.a_propos p {
+    margin-bottom: 2rem;
+    color: var(--gris-foncé);
+    font-size: 1.3rem;
+    text-align: center;
+    margin-left: 40%;
+
+}
+
+.mes_competences{
+    justify-items: center;
+    width:80%;
+    font-family: roboto;
+    font-weight: 600;
+    justify-self: center;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: start;
+}
+
+.mes_competences table {
+    width:70%;
+    margin: auto 0;
+    border-collapse: collapse;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mes_competences table th,.mes_competences table td{
+    padding: 15px;
+}
+.mes_competences thead th{
+    text-align: start;
+}
+.mes_competences table thead{
+    background-color: var(--violet-doux);
+    color: white;
+    text-transform: uppercase;
+}
+
+.mes_competences table tbody td{
+    /* Ajouter une bordure de 1px en bas de chaque*/
+    border-bottom: 1px solid var(--gris-claire);
+
+}
+
+.mes_competences table tbody td:nth-child(even) {
+    transition: background-color 0.3s ease;
+
+}
+
+.mes_competences table tbody tr{
+    background-color: #fdfdfd;
+
+}
+.mes_competences table tbody tr:hover{
+    background-color: #f0f0f0;
+}
+
+footer{
+    font-family: bold;
+    margin-top: 2.5rem;
+    background-color: var(--violet-doux);
+    text-align: center;
+    color: white;
+    padding-bottom: 05px;
+}
+footer p{
+    color: white;
+    padding-top: 20px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+footer a i{
+    margin-top: 5px;
+    font-size: 1.6rem;
+    color: white;
+    padding: 20px;
+    transition: color 0.3s ease, transform 0.2s ease;
+    
+}
+
+footer a i:hover{
+    color: var(--orange-vif);
+    transform: translateY(-5px);
+}
+
+
+
+
+/* Définir mon body*/
+ /* STyliser et donner la couleur à mon h1*/
+    .projets h1{
+        color: var(--violet-doux);
+        font-weight: 700;
+        font-size: 2.8rem;
+        text-align: center;
+        margin-top: 50px;
+    }
+ /* Mettre le effet de solignement sous mon h1*/
+    .projets h1::after{
+        content: "";
+        width: 100px;
+        height: 3px;
+        background-color: var(--violet-doux);
+        display: block;
+        margin: 1.4rem auto;
+        border-radius: 5px;
+    }
+ /* Styliser les div de ma section principale (comme une grille) et donner toutes les marges*/
+    .projets div{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin: auto ;
+        max-width: 1255px;
+        padding-left: 20px;
+    }
+ /* S'occuper des titres h3 de mes div */
+    .projets div h3{
+        font-size: 1.5rem;
+        margin-top: 10px;
+        margin-bottom: 6px;
+        color: #6c63ff;
+        text-align: center;
+    }
+/* S'occuper de mes articles de div et leurs donner une taille, largeur et hauteur et les aligner au centre de la page HTML */
+    .projets article{
+        width: 390px;
+        height: 450px;
+        justify-self: center;
+    }
+    .projets article:hover{
+        transform: translateY(-5px);
+        cursor: pointer;
+    }
+/* Aligner les elements de mes div les uns en dessous des autres et définir l'espacement entre les lignes */
+    .projets article div{
+        display: block;
+        line-height: 25px;
+    }
+/* S'occuper de paragraphes de div situées dans les articles */
+    .projets article div p{
+        font-size: 1rem;
+        margin-bottom: 10px;color: #000000;
+        font-weight: bold;
+        text-align: center;
+        margin:40px ;
+        margin-left: 7px;
+        margin-right: 10px;
+        border: 1px solid var(--violet-doux);
+        padding: 1px 3px;
+        border-radius: 10px;
+        transition: color 0.3s ease, transform 0.2s ease;
+    }
+/* S'occuper de span de div situées dans les articles */
+    .projets article .langages{
+        margin-bottom: 38px;
+    }
+/* S'occuper de span de div situées dans les articles au survol*/
+    .projets article div span:hover{
+        color:greenyellow;
+    }
+/* Styliser les liens a de  div situées dans les articles */
+    .projets article a{
+        text-decoration: none;
+        color: rgb(255, 253, 253);
+        font-weight: bold;
+        font-size: 15px;
+        margin-left: 150px;
+        border: 1px solid var(--violet-doux);
+        font-family: monospace;
+        border-radius: 10px;
+        padding: 3px 5px;
+        background-color: #6c63ff;
+        transition: color 0.3s ease, transform 0.2s ease;
+    }
+/* Styliser les liens a de  div situées dans les articles au survol*/
+    .projets div a:hover{
+        color: greenyellow;
+        transform: translateY(-3px);
+    }
+/* Styliser chaque element de la grille */
+    .projets .partie{
+        background-color: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+    }
+    .projets hr{
+        width: 80%;
+        margin: auto;
+        opacity: 40%;
+    }
+/* Styliser l'image de chaque element de la grille */
+    .projets .partie img {
+        width: 100%;
+        height: 210px;        
+        border-bottom: 3px solid #6c63ff;
+        object-fit: cover;
+    }
+    .projets article .liens{
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;        
+        padding: 10px 25px;
+        margin: 10px;
+        }
+
+
+/* --- Styles spécifiques à la page Contact --- */
+.contact-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  font-family: 'Roboto', sans-serif;
+}
+.contact-title h2 {
+    color: var(--violet-doux);
+}
+
+.contact-title {
+  text-align: center;
+  font-size: 28px;
+  color:var(--violet-doux);
+  margin-bottom: 10px;
+  margin-left: 5%;
+}
+
+.contact-subtitle {
+  text-align: center;
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px;
+  border: 3px solid var(--violet-doux);
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #0066cc;
+  outline: none;
+}
+
+.btn-submit {
+  padding: 14px;
+  background: var(--violet-doux);
+  color: #fff;
+  border: 3px solid var(--violet-doux);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #76f721);
+  transform: translateY(-2px);
+}
+
+.contact-info {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+
+
+
+/* --- Styles page Passions --- */
+.passions-container {
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+.intro-passions {
+    color: var(--gris-foncé);
+    margin-bottom: 3rem;
+    font-size: 1.2rem;
+}
+
+.passions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.passion-card {
+    position: relative;
+    height: 250px;
+    border-radius: 15px;
+    overflow: hidden; /* Pour couper l'image qui dépasse au zoom */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.passion-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Voile violet au survol */
+.passion-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(108, 99, 255, 0.8); /* Ta variable violet-doux avec transparence */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.passion-overlay span {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+/* Effets de survol (Hover) */
+.passion-card:hover img {
+    transform: scale(1.1);
+}
+
+.passion-card:hover .passion-overlay {
+    opacity: 1;
+}
+
+.passion-card:hover .passion-overlay span {
+    transform: translateY(0);}
+.passion-card div a{
+        text-decoration: none;
+        color: rgb(255, 253, 253);
+        align-items: end;
+        font-weight: bold;
+        font-size: 15px;
+        margin-left: 150px;
+        border: 1px solid var(--violet-doux);
+        font-family: monospace;
+        border-radius: 10px;
+        padding: 1px 3px;
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px;
+        cursor: pointer;
+        background-color: #a8c504;
+        transition: color 0.3s ease, transform 0.2s ease;
+    }
+/* Styliser les liens a de  div situées dans les articles au survol*/
+    .passion-card div a:hover{
+        color: rgb(250, 253, 244);
+        transform: translateY(-3px);
+    }
+/* --- Styles page Divertissements --- */
+
+
+
+/* Navigation par onglets */
+.filter-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    border: 2px solid var(--violet-doux);
+    background: transparent;
+    color: var(--violet-doux);
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+
+/* Style de base : Transparent */
+.tab-btn {
+    padding: 12px 25px;
+    border: 2px solid var(--violet-doux);
+    background-color: transparent; /* Fond transparent par défaut */
+    color: var(--violet-doux);
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Roboto', sans-serif;
+    transition: all 0.3s ease-in;
+    outline: none;
+}
+
+
+/* Optionnel : Si tu veux une légère différence entre le survol et le clic */
+
+
+.tab-btn:hover {
+    background-color: var(--violet-doux);
+    color: white;
+}
+.tab-btn.active, .tab-btn:hover::after {
+    background-color: var(--violet-doux);
+    color: white;
+}
+
+/* Gestion de l'affichage des articles */
+.tab-content {
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+.tab-content:hover {
+    cursor: pointer;
+    transform: translateX(-3px) translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.tab-content.active {
+    display: block; /* Affiche l'article actif */
+}
+
+/* Style des cartes articles */
+.article-card {
+    display: flex;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    align-items: center;
+}
+
+.article-card img {
+    width: 40%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.article-text {
+    padding: 2rem;
+    flex: 1;
+}
+
+
+.article-text h3 {
+    color: var(--violet-doux);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.article-text p {
+    color: var(--gris-foncé);
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Animation fluide */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adaptabilité mobile */
+@media (max-width: 768px) {
+    .article-card { flex-direction: column; }
+    .article-card img { width: 100%; height: 200p ;}
+}
+.projets .partie a .cl {
+text-align: center;
+} 
+
+

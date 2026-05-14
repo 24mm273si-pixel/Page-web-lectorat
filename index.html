@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Mon portfolio 2026 - Acceuil</title>
+</head>
+<body>
+    <header>
+         <div class="logo">
+            <img src="IMG/profi 1l.png">
+        </div>
+        <div><a class="logo" href="logo">Lectorat français</a></div>
+        <nav>
+            <ul>
+                <li><a class="Active" href="index.html">Acceuil</a></li>
+                <li><a href="projets.html">Programmes</a></li>
+                <li><a href="passions.html">Infos</a></li>
+                <li><a href="contacts.html">Contacts</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+    <section class="hero">
+        <div>
+            <h1>Shaloom, Bienvenue sur la page web du lectorat</h1><br>
+            <p class="Etudiant">Actualités,Programmes de prestation,et autres c est sur le site,restez informés en temps réel </p><br>
+            <button id="projets"><a href="projets.html">Voir les programmes</a>
+            </button>
+        </div> 
+    </section>
+
+    <section class="a_propos">
+        <h2>A propos du groupe</h2><br>
+        <p>Le lectorat français de la paroisse saint Abraham,est un groupe liturgique de l église catholique romaine.  <br>
+Le lectorat est un groupe de fidèles engagés dans la proclamation de la Parole de Dieu au sein des célébrations liturgiques. Sa mission est de rendre vivante et accessible la lecture des Saintes Écritures en langue française, afin que chaque membre de la communauté puisse accueillir le message divin avec clarté et profondeur.  
+<br>
+Composé de lecteurs formés et animés par un esprit de service, ce lectorat se distingue par :  <br>
+- La solennité de la proclamation: chaque lecture est préparée avec soin pour favoriser la méditation et l’écoute attentive.  <br>
+- La transmission intergénérationnelle : les anciens accompagnent les plus jeunes afin de perpétuer la tradition et renforcer la communion fraternelle.  <br>
+- L’unité dans la diversité: en proclamant la Parole en français, le lectorat contribue à l’ouverture culturelle et spirituelle de la paroisse, tout en restant enraciné dans la foi catholique.  
+<br>
+Ainsi, le lectorat français de Saint Abraham n’est pas seulement un service liturgique, mais <strong> un véritable  instrument de communion et d’édification spirituelle</strong> pour l’ensemble des fidèles.  
+
+        </p>
+         <h2>Actualites</h2>
+    </section>
+    <section class="mes_competences">
+        <p class="revue">Révue des activités marquantes au cours de l'année</p>
+         <div class="content-container">
+            <article id="cinema" class="tab-content">
+                <div class="article-card">
+                    <img src="IMG/pres.jpg" alt="Cinéma">
+                    <div class="article-text">
+                        <h3>Anniversaire du groupe</h3>
+                        <p>Entrée triomphale du président,accompagnée du gâteau ,lors de la célébration du quatorzième anniversaire du groupe.</p>
+                    </div>
+                </div>
+            </article>
+            <article id="musique" class="tab-content">
+                <div class="article-card">
+                    <img src="IMG/mis.jpg" alt="Musique">
+                    <div class="article-text">
+                        <h3>Instant pose miss lectorat</h3>
+                        <p>La miss du lectorat,la première ainsi que la deuxième dauphine,ont été élues lors de la célébration du quartozième anniversaire du groupe
+la commission de la jeune fille a été répresentée .</p>
+                    </div>
+                </div>
+            </article>
+            <article id="jeux" class="tab-content">
+                <div class="article-card">
+                    <img src="IMG/WhatsApp Image 2026-04-14 at 15.44.08.jpeg" alt="Jeux Vidéo">
+                    <div class="article-text">
+                        <h3>Vox conférence </h3>
+                        <p>Pour une prémière au lectorat ,c'est fut une reussite.</p>
+                    </div>
+                </div>
+            </article>
+            <article id="lecture" class="tab-content">
+                <div class="article-card">
+                    <img src="IMG/WhatsApp Image 2026-04-15 at 19.56.22.jpeg" alt="Lecture">
+                    <div class="article-text">
+                        <h3>Journee sportive </h3>
+                        <p>En dehors du service ecclesiale,le lectorat possede aussi plusieurs talents sportifs,
+                            autour de la fraternite chretienne,le fair-play a retrouve une place parmis le lecteurs et les choristes,M.B,.</p>
+                    </div>
+                </div>
+            </article>
+          
+        </div>
+    </section><br>
+    <?php
+        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Sécurisation des entrées
+    $name = htmlspecialchars(trim($_POST["name"]));
+    $phone = htmlspecialchars(trim($_POST["phone"]));
+    $message = htmlspecialchars(trim($_POST["message"]));
+
+    // Validation côté serveur
+    if (strlen($name) < 2 || !preg_match("/^[0-9]{9,15}$/", $phone) || strlen($message) < 10) {
+        die("Erreur : données invalides.");
+    }
+
+    // Exemple : envoi par email
+    $to = "tonemail@example.com"; // Remplace par ton adresse
+    $subject = "Nouveau message du formulaire de contact";
+    $body = "Nom: $name\nTéléphone: $phone\nMessage:\n$message";
+    $headers = "From: noreply@tonsite.com";
+
+    if (mail($to, $subject, $body, $headers)) {
+        echo "Message envoyé avec succès.";
+    } else {
+        echo "Erreur lors de l'envoi du message.";
+    }
+}
+?>
+    </main>
+<footer>
+        <p> <strong>© CopyRight - 2026 - Lectorat français - Tous droits réservés. </strong></p>
+        <a href="https://www.linkedin.com/in/gloire-kabundji-b6552226a/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/24nk356si-cpu" target="_blank"><i class="fa-brands fa-github"></i></a>        
+        <a href="https://x.com/GLORYKBJ001" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+</footer>
+<script src="contacts.js" defer></script>
+ 
+
+</body>
+</html>
